@@ -32,7 +32,7 @@ Text form: Workspace Scan, then Requirements Analysis, then Delivery Planning, t
 
 ## Implementation steps
 - [x] 1. Skeleton: 4 npm commands, database tables, seed, shipping rule, home page list, test runners
-- [ ] 2. Backend API: product detail, add and edit product, photo list, place order with stock check, order list, order by code, with pytest tests for stock
+- [x] 2. Backend API: product detail, add and edit product, photo list, place order with stock check, order list, order by code, with pytest tests for stock
 - [ ] 3. Store pages: header with cart count, home with search and filters, product page, cart, checkout, confirmation
 - [ ] 4. Admin pages: products table with add and edit, orders table
 - [ ] 5. Playwright test that places an order
