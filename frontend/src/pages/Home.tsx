@@ -1,12 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { BatteryMedium, BatteryFull, Search, SearchX, ShieldCheck, Truck, Wallet, X } from 'lucide-react'
+import { BatteryMedium, BatteryFull, Search, SearchX, ShieldCheck, SlidersHorizontal, Truck, Wallet, X } from 'lucide-react'
 import { useProducts } from '../api'
 import GradeBadge from '../components/GradeBadge'
 import Photo from '../components/Photo'
 import { CATEGORIES, GRADES } from '../labels'
 import { formatMoney } from '../money'
+import { fuzzyScore } from '@/lib/fuzzy'
 import { GrowingProgress } from './Product'
 import { Alert, AlertDescription } from '@/components/ui/alert'
 import { Badge } from '@/components/ui/badge'
@@ -25,7 +26,7 @@ function PillGroup({ id, label, value, options, onChange }: {
 }) {
   return (
     <div role="group" aria-labelledby={id} className="flex flex-col gap-2 md:flex-row md:items-center md:gap-4">
-      <span id={id} className="w-24 shrink-0 group-data-[stuck=true]:sr-only text-xs font-semibold tracking-wider text-muted-foreground uppercase">{label}</span>
+      <span id={id} className="w-24 shrink-0 text-xs font-semibold tracking-wider text-muted-foreground uppercase">{label}</span>
       <div className="flex flex-wrap gap-1 rounded-xl bg-muted p-1">
         {options.map(([v, text]) => {
           const active = value === v
@@ -57,26 +58,36 @@ export default function Home() {
   const [category, setCategory] = useState('')
   const [grade, setGrade] = useState('')
   const sentinel = useRef<HTMLDivElement>(null)
+  const panel = useRef<HTMLElement>(null)
   const [stuck, setStuck] = useState(false)
+  const [hovered, setHovered] = useState(false)
+  const [focused, setFocused] = useState(false)
+  const [reserve, setReserve] = useState<number>()
+  const compact = stuck && !hovered && !focused
 
   useEffect(() => {
     const el = sentinel.current
     if (!el) return
     // The sticky header is h-20 (80px); once the sentinel scrolls above it, the filter bar is pinned.
     const io = new IntersectionObserver(
-      ([e]) => setStuck(!e.isIntersecting && e.boundingClientRect.top < 80),
+      ([e]) => {
+        const pinned = !e.isIntersecting && e.boundingClientRect.top < 80
+        // Keep the full height in the flow so the grid below does not jump when the bar shrinks.
+        setReserve(pinned ? panel.current?.offsetHeight : undefined)
+        setStuck(pinned)
+      },
       { rootMargin: '-80px 0px 0px 0px' },
     )
     io.observe(el)
     return () => io.disconnect()
   }, [])
 
-  const shown = (products ?? []).filter(
-    (p) =>
-      p.name.toLowerCase().includes(search.trim().toLowerCase()) &&
-      (!category || p.category === category) &&
-      (!grade || p.grade === grade),
-  )
+  const shown = (products ?? [])
+    .filter((p) => (!category || p.category === category) && (!grade || p.grade === grade))
+    .map((p) => ({ p, score: fuzzyScore(search, p.name) }))
+    .filter(({ score }) => score > 0)
+    .sort((a, b) => b.score - a.score)
+    .map(({ p }) => p)
   const clearButton = (search.trim() || category || grade) && (
     <Button
       variant="ghost"
@@ -117,9 +128,9 @@ export default function Home() {
             </div>
           </div>
         </div>
-        <ul className="relative z-10 mt-10 grid grid-cols-4 gap-6 text-sm text-hero-muted">
+        <ul className="relative z-10 mt-10 flex flex-wrap gap-x-8 gap-y-3 text-sm text-hero-muted">
           {trust.map(([Icon, text]) => (
-            <li key={text} className="flex items-center gap-2">
+            <li key={text} className="flex items-center gap-2 whitespace-nowrap">
               <Icon aria-hidden="true" className="size-5 shrink-0" />
               {text}
             </li>
@@ -128,31 +139,63 @@ export default function Home() {
       </section>
 
       <div ref={sentinel} aria-hidden="true" className="-mb-10 h-0" />
-      <section
-        data-stuck={stuck}
-        className="group sticky top-20 z-30 flex flex-col gap-4 rounded-2xl border bg-background p-5 transition-[padding,border-radius,gap] duration-300 ease-out motion-reduce:transition-none data-[stuck=true]:gap-2 data-[stuck=true]:rounded-t-none data-[stuck=true]:border-t-0 data-[stuck=true]:py-2 lg:data-[stuck=true]:flex-row lg:data-[stuck=true]:flex-wrap lg:data-[stuck=true]:items-center lg:data-[stuck=true]:gap-3"
-      >
-        <PillGroup
-          id="filter-category"
-          label={t('category')}
-          value={category}
-          options={[['', t('all')], ...CATEGORIES.map((c): [string, string] => [c, t(`common:category.${c}`)])]}
-          onChange={setCategory}
-        />
-        <PillGroup
-          id="filter-grade"
-          label={t('grade')}
-          value={grade}
-          options={[['', t('all')], ...GRADES.map((g): [string, string] => [g, `${g} · ${t(`common:grade.${g}.label`)}`])]}
-          onChange={setGrade}
-        />
-        <div className="flex min-h-11 items-center justify-between gap-4 border-t pt-4 group-data-[stuck=true]:hidden">
-          <p aria-live="polite" className="text-sm font-medium text-muted-foreground">
-            {products && t('count', { count: shown.length })}
-          </p>
-          {clearButton}
-        </div>
-      </section>
+      {/* Pointer events pass through the reserved space so cards under it stay clickable. */}
+      <div style={{ minHeight: reserve }} className="pointer-events-none sticky top-20 z-30">
+        <section
+          ref={panel}
+          data-stuck={stuck}
+          data-compact={compact}
+          onMouseEnter={() => setHovered(true)}
+          onMouseLeave={() => setHovered(false)}
+          onFocus={() => setFocused(true)}
+          onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setFocused(false) }}
+          className="group pointer-events-auto mx-auto flex max-w-full flex-col rounded-2xl border bg-background p-5 transition-[max-width,padding,border-radius] duration-300 ease-out motion-reduce:transition-none data-[stuck=true]:rounded-t-none data-[stuck=true]:border-t-0 data-[compact=true]:max-w-sm data-[compact=true]:rounded-b-3xl data-[compact=true]:px-3 data-[compact=true]:py-1"
+        >
+          <div aria-hidden={!compact} className="grid grid-rows-[0fr] opacity-0 transition-[grid-template-rows,opacity] duration-300 ease-out motion-reduce:transition-none group-data-[compact=true]:grid-rows-[1fr] group-data-[compact=true]:opacity-100">
+            <div className="min-h-0 overflow-hidden">
+            <button
+              type="button"
+              tabIndex={compact ? 0 : -1}
+              className="flex h-11 w-full items-center justify-center gap-2 rounded-full text-sm font-medium focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
+            >
+              <SlidersHorizontal aria-hidden="true" className="size-4 shrink-0 text-muted-foreground" />
+              <span className="truncate">
+                {[
+                  search.trim() && `“${search.trim()}”`,
+                  category ? t(`common:category.${category}`) : !grade && t('all'),
+                  grade && `${t('grade')} ${grade}`,
+                  products && t('count', { count: shown.length }),
+                ].filter(Boolean).join(' · ')}
+              </span>
+            </button>
+            </div>
+          </div>
+          <div className="grid grid-rows-[1fr] transition-[grid-template-rows,opacity] duration-300 ease-out motion-reduce:transition-none group-data-[compact=true]:grid-rows-[0fr] group-data-[compact=true]:opacity-0">
+            <div className="-m-1 flex min-h-0 flex-col gap-4 overflow-hidden p-1">
+              <PillGroup
+                id="filter-category"
+                label={t('category')}
+                value={category}
+                options={[['', t('all')], ...CATEGORIES.map((c): [string, string] => [c, t(`common:category.${c}`)])]}
+                onChange={setCategory}
+              />
+              <PillGroup
+                id="filter-grade"
+                label={t('grade')}
+                value={grade}
+                options={[['', t('all')], ...GRADES.map((g): [string, string] => [g, `${g} · ${t(`common:grade.${g}.label`)}`])]}
+                onChange={setGrade}
+              />
+              <div className="flex min-h-11 items-center justify-between gap-4 border-t pt-4">
+                <p aria-live="polite" className="text-sm font-medium text-muted-foreground">
+                  {products && t('count', { count: shown.length })}
+                </p>
+                {clearButton}
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
 
       {error ? (
         <Alert variant="destructive" className="animate-in fade-in slide-in-from-top-1 duration-200">

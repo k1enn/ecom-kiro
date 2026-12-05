@@ -40,14 +40,23 @@
     "summary": "Đơn hàng của bạn",
     "payOnDelivery": "Thanh toán khi nhận hàng. Bạn trả tiền khi nhận được hàng, không cần thanh toán trực tuyến.",
     "problem": "Một số sản phẩm trong giỏ vượt quá số lượng còn trong kho.",
-    "backToCart": "Quay lại giỏ hàng"
+    "backToCart": "Quay lại giỏ hàng",
+    "requiredNote": "Vui lòng điền đủ mọi thông tin. Chúng tôi chỉ dùng chúng để giao hàng cho bạn."
   },
   "confirmation": {
     "title": "Đã đặt hàng",
     "intro": "Cảm ơn bạn. Chúng tôi đã nhận được đơn hàng.",
     "code": "Mã đơn hàng",
-    "next": "Cửa hàng sẽ gọi cho bạn để xác nhận giao hàng. Bạn thanh toán khi nhận hàng.",
+    "next": "Cửa hàng sẽ gọi cho bạn để xác nhận giao hàng.",
     "notFound": "Không tìm thấy đơn hàng",
-    "notFoundText": "Không có đơn hàng nào với mã {{code}}. Hãy kiểm tra lại đường dẫn."
+    "notFoundText": "Không có đơn hàng nào với mã {{code}}. Hãy kiểm tra lại đường dẫn.",
+    "nextTitle": "Bước tiếp theo",
+    "pay": "Bạn trả tiền mặt khi nhận hàng. Không cần thanh toán trực tuyến."
+  },
+  "steps": {
+    "label": "Các bước thanh toán",
+    "cart": "Giỏ hàng",
+    "details": "Thông tin của bạn",
+    "done": "Hoàn tất"
   }
 }

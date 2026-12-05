@@ -20,8 +20,16 @@ export default function ThemeToggle() {
     root.classList.toggle('dark', !dark)
   }
   return (
-    <Button variant="ghost" size="icon" onClick={toggle} aria-label={t(dark ? 'theme.toLight' : 'theme.toDark')}>
-      {dark ? <Sun aria-hidden /> : <Moon aria-hidden />}
+    <Button
+      variant="ghost"
+      onClick={toggle}
+      aria-label={t(dark ? 'theme.toLight' : 'theme.toDark')}
+      className="size-11 rounded-full text-hero-foreground transition-colors duration-200 hover:bg-hero-foreground/10 hover:text-hero-foreground active:scale-[0.98] dark:hover:bg-hero-foreground/10"
+    >
+      {/* key replays the turn each time the icon swaps */}
+      <span key={String(dark)} className="animate-in duration-300 fade-in spin-in-90">
+        {dark ? <Sun aria-hidden className="size-5" /> : <Moon aria-hidden className="size-5" />}
+      </span>
     </Button>
   )
 }

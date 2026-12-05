@@ -49,5 +49,11 @@
     "label": "Language",
     "en": "English",
     "vi": "Tiếng Việt"
+  },
+  "footer": {
+    "graded": "Every device graded A to Parts",
+    "battery": "Battery health shown",
+    "payOnDelivery": "Pay on delivery",
+    "credit": "Device photos from Wikimedia Commons, credits in seed/images/CREDITS.md."
   }
 }

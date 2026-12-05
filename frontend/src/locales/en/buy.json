@@ -40,14 +40,23 @@
     "summary": "Your order",
     "payOnDelivery": "Pay on delivery. You pay when the order arrives, there is no online payment.",
     "problem": "Some items in your cart are above the stock we have.",
-    "backToCart": "Back to cart"
+    "backToCart": "Back to cart",
+    "requiredNote": "All fields are required. We use them only to deliver your order."
   },
   "confirmation": {
     "title": "Order placed",
     "intro": "Thank you. We have received your order.",
     "code": "Order code",
-    "next": "The shop will call you to confirm the delivery. You pay when the order arrives.",
+    "next": "The shop will call you to confirm the delivery.",
     "notFound": "Order not found",
-    "notFoundText": "There is no order with the code {{code}}. Check the link and try again."
+    "notFoundText": "There is no order with the code {{code}}. Check the link and try again.",
+    "nextTitle": "What happens next",
+    "pay": "You pay in cash when the order arrives. There is no online payment."
+  },
+  "steps": {
+    "label": "Checkout steps",
+    "cart": "Cart",
+    "details": "Your details",
+    "done": "Done"
   }
 }

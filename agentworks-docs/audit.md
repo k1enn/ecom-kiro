@@ -210,5 +210,10 @@ remove every gradient glowing, only flat"
 **User Message**: "commit khi xong"
 **Agent Reply**: "Work was committed as 27ab7af. Removed tracked .omc/ tool state in 2ba41b2."
 **Context**: Git.
+## Implementation - design upgrade checked
+**Timestamp**: 2026-12-05T04:01:00Z
+**User Message**: none
+**Agent Reply**: "All 4 workers ended the upgrade round. Frontend build clean, Vitest 4 passed. The Playwright order test ran every step to the end (order placed, total 410.000 ₫, order in admin, stock 30 to 28) and then failed on its last line, the check for console errors, with 1 entry: a blocked request to maps.googleapis.com. The cause is a Google Maps frame in frontend/src/components/Footer.tsx, which was added at 03:51:49Z and is in no worker report. The agent did not remove it and asked the user what to do with it."
+**Context**: Step 5a done except for the open point on the map frame. docs/requirements.md says the shop needs no internet connection, with Google Fonts as the one exception.
 
 ---

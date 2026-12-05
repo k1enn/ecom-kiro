@@ -1,8 +1,5 @@
 {
-  "title": "Cửa hàng",
-  "filters": "Bộ lọc",
   "search": "Tìm theo tên",
-  "searchPlaceholder": "Ví dụ ThinkPad",
   "category": "Loại sản phẩm",
   "grade": "Tình trạng",
   "all": "Tất cả",
@@ -10,9 +7,7 @@
   "count_other": "{{count}} sản phẩm",
   "clear": "Xóa bộ lọc",
   "empty": "Không có sản phẩm nào phù hợp.",
-  "batteryValue": "Pin {{value}}%",
   "notFound": "Không tìm thấy sản phẩm.",
-  "price": "Giá",
   "stock": "Còn lại: {{count}}",
   "lowStock": "Chỉ còn {{count}} sản phẩm.",
   "soldOutNote": "Sản phẩm này đã hết hàng nên không thể thêm vào giỏ.",
@@ -20,5 +15,14 @@
   "addToCart": "Thêm vào giỏ",
   "added": "Đã thêm vào giỏ hàng.",
   "viewCart": "Xem giỏ hàng",
-  "description": "Mô tả"
+  "heroTitle": "Đồ công nghệ cũ đáng tin cậy",
+  "heroTagline": "Mỗi máy đều được kiểm tra, phân loại và định giá hợp lý",
+  "trust": {
+    "graded": "Phân loại từ A đến Linh kiện",
+    "battery": "Hiển thị tình trạng pin",
+    "shipping": "Miễn phí giao hàng từ {{amount}}",
+    "cod": "Trả tiền khi nhận hàng",
+    "checked": "Đã được kiểm tra và phân loại"
+  },
+  "searchPlaceholder": "Ví dụ ThinkPad"
 }

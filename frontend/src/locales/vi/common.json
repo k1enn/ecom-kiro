@@ -49,5 +49,11 @@
     "label": "Ngôn ngữ",
     "en": "English",
     "vi": "Tiếng Việt"
+  },
+  "footer": {
+    "graded": "Mọi máy đều được phân hạng từ A đến Parts",
+    "battery": "Hiển thị tình trạng pin",
+    "payOnDelivery": "Thanh toán khi nhận hàng",
+    "credit": "Ảnh thiết bị từ Wikimedia Commons, nguồn ảnh ghi trong seed/images/CREDITS.md."
   }
 }

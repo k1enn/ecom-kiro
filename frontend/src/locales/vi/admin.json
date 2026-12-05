@@ -1,5 +1,9 @@
 {
-  "nav": { "label": "Quản trị", "products": "Sản phẩm", "orders": "Đơn hàng" },
+  "nav": {
+    "label": "Quản trị",
+    "products": "Sản phẩm",
+    "orders": "Đơn hàng"
+  },
   "products": {
     "title": "Sản phẩm",
     "add": "Thêm sản phẩm",
@@ -32,7 +36,6 @@
     "price": "Giá (₫)",
     "priceHint": "Tính bằng đồng, là số nguyên, ví dụ 4500000.",
     "stock": "Tồn kho",
-    "stockHint": "Số lượng đang có thể bán.",
     "description": "Mô tả",
     "photo": "Ảnh",
     "photoHint": "Chọn một ảnh có sẵn của cửa hàng, hoặc để trống.",
@@ -40,7 +43,13 @@
     "saveError": "Không lưu được sản phẩm. Vui lòng thử lại.",
     "save": "Lưu",
     "saving": "Đang lưu",
-    "cancel": "Hủy"
+    "cancel": "Hủy",
+    "groups": {
+      "details": "Thông tin",
+      "condition": "Tình trạng",
+      "priceStock": "Giá và tồn kho",
+      "photo": "Ảnh"
+    }
   },
   "orders": {
     "title": "Đơn hàng",
@@ -53,6 +62,16 @@
     "status": "Trạng thái",
     "created": "Ngày tạo",
     "item": "{{quantity}} × {{name}}",
-    "statusName": { "New": "Mới", "Shipping": "Đang giao", "Completed": "Hoàn tất", "Cancelled": "Đã hủy" }
+    "statusName": {
+      "New": "Mới",
+      "Shipping": "Đang giao",
+      "Completed": "Hoàn tất",
+      "Cancelled": "Đã hủy"
+    }
+  },
+  "stats": {
+    "revenue": "Doanh thu",
+    "orders": "Đơn hàng",
+    "lowStock": "Sắp hết hàng"
   }
 }

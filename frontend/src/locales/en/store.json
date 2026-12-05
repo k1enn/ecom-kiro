@@ -1,8 +1,5 @@
 {
-  "title": "Store",
-  "filters": "Filters",
   "search": "Search by name",
-  "searchPlaceholder": "For example ThinkPad",
   "category": "Category",
   "grade": "Grade",
   "all": "All",
@@ -10,9 +7,7 @@
   "count_other": "{{count}} devices",
   "clear": "Clear filters",
   "empty": "No devices match your search.",
-  "batteryValue": "Battery {{value}}%",
   "notFound": "Product not found.",
-  "price": "Price",
   "stock": "Stock: {{count}}",
   "lowStock": "Only {{count}} left.",
   "soldOutNote": "This device is sold out. It cannot be added to the cart.",
@@ -20,5 +15,14 @@
   "addToCart": "Add to cart",
   "added": "Added to cart.",
   "viewCart": "View cart",
-  "description": "Description"
+  "heroTitle": "Used tech you can trust",
+  "heroTagline": "Every device checked, graded and priced fairly",
+  "trust": {
+    "graded": "Graded from A to Parts",
+    "battery": "Battery health shown",
+    "shipping": "Free shipping from {{amount}}",
+    "cod": "Pay on delivery",
+    "checked": "Checked and graded by our team"
+  },
+  "searchPlaceholder": "For example ThinkPad"
 }

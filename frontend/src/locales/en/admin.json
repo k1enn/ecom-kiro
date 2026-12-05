@@ -1,5 +1,9 @@
 {
-  "nav": { "label": "Admin", "products": "Products", "orders": "Orders" },
+  "nav": {
+    "label": "Admin",
+    "products": "Products",
+    "orders": "Orders"
+  },
   "products": {
     "title": "Products",
     "add": "Add product",
@@ -32,7 +36,6 @@
     "price": "Price (₫)",
     "priceHint": "In VND, as a whole number, for example 4500000.",
     "stock": "Stock",
-    "stockHint": "Number of items you can sell now.",
     "description": "Description",
     "photo": "Photo",
     "photoHint": "Choose one of the shop images, or leave it empty.",
@@ -40,7 +43,13 @@
     "saveError": "Could not save the product. Please try again.",
     "save": "Save",
     "saving": "Saving",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "groups": {
+      "details": "Details",
+      "condition": "Condition",
+      "priceStock": "Price and stock",
+      "photo": "Photo"
+    }
   },
   "orders": {
     "title": "Orders",
@@ -53,6 +62,16 @@
     "status": "Status",
     "created": "Created",
     "item": "{{quantity}} × {{name}}",
-    "statusName": { "New": "New", "Shipping": "Shipping", "Completed": "Completed", "Cancelled": "Cancelled" }
+    "statusName": {
+      "New": "New",
+      "Shipping": "Shipping",
+      "Completed": "Completed",
+      "Cancelled": "Cancelled"
+    }
+  },
+  "stats": {
+    "revenue": "Revenue",
+    "orders": "Orders",
+    "lowStock": "Low stock"
   }
 }
