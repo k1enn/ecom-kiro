@@ -58,3 +58,35 @@ for everything include commit and push"
 **Context**: No change to the plan. Units 2 and 3 to 5 of the execution plan started right after, in backend/ and in frontend/ plus e2e/.
 
 ---
+
+## Implementation - backend API done
+**Timestamp**: 2026-12-05T03:16:00Z
+**User Message**: none
+**Agent Reply**: "Backend API built to the contract in execution-plan.md. pytest: 27 passed. The user committed it as 3ed973d."
+**Context**: Implementation, step 2 marked done in execution-plan.md.
+
+---
+
+## Approval - start of the 2 build units
+**Timestamp**: about 2026-12-05T03:17:00Z
+**User Message**: "can start for these 2 \"Docs are written. Starting 2 workers now: 1 for the backend API, 1 for the store and admin pages.\" make sure follow this tech" (with 1 attached file: take-ownership-kiro-technical-handoff.md, the same file as in the first request)
+**Agent Reply**: "Recorded as the go ahead for the backend unit and the store and admin unit. Checked the build against the required stack table of the handoff file: all rows met. 3 suggested items of the handoff differ and were reported to the user: flat API paths with no /admin part, the simpler folder layout from .kiro/steering/structure.md, and plain text error messages."
+**Context**: The user's go ahead for implementation steps 2 to 5. The requirements and plan documents were not named in the message, so they are treated as accepted by this go ahead, not as separately approved.
+
+---
+
+## Mid-flow change - interface polish asked
+**Timestamp**: about 2026-12-05T03:18:00Z
+**User Message**: "starting on improve UI / UX /swarn"
+**Agent Reply**: "Planned 4 parallel workers on separate files: shared look, store pages, buying pages, admin pages. They start after the store and admin pages unit ends, because that unit is still writing the same files."
+**Context**: New step added after step 4 of the execution plan: interface polish against docs/BRAND.md.
+
+---
+
+## Mid-flow change - backend handed to teammates
+**Timestamp**: about 2026-12-05T03:19:00Z
+**User Message**: "stop backend, other people on my team gonna dev it"
+**Agent Reply**: "The agent stops all backend work. backend/, pyproject.toml and uv.lock are left as they are in commit 3ed973d, which is already pushed. No uncommitted backend change exists. From here the agent works only in frontend/ and e2e/."
+**Context**: Ownership change. Backend belongs to the user's teammates from this point.
+
+---
