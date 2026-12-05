@@ -1,61 +1,85 @@
-import { useState } from 'react'
-import { useQueryClient } from '@tanstack/react-query'
+import { Plus } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
-import { ApiError, deleteProduct, useProducts, type Product } from '../api'
-import AdminOverview from '../components/AdminOverview'
+import { useProducts } from '../api'
 import GradeBadge from '../components/GradeBadge'
-import { batteryText, CATEGORIES } from '../labels'
+import Photo from '../components/Photo'
 import { formatMoney } from '../money'
+import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
+import { Table, TableBody, TableCell, TableHeader, TableRow } from '@/components/ui/table'
+import AdminNav, { AdminError, AdminLoading, BIG_BUTTON, CARD, Empty, ENTER, Head, Row } from './AdminNav'
+import AdminStats from './AdminStats'
 
 export default function AdminProducts() {
-  const { data: products, error } = useProducts()
-  const queryClient = useQueryClient()
-  const [message, setMessage] = useState('')
-
-  async function remove(p: Product) {
-    if (!window.confirm(`Delete "${p.name}"? This can't be undone.`)) return
-    try {
-      await deleteProduct(p.id)
-      setMessage(`Deleted ${p.name}.`)
-      await queryClient.invalidateQueries({ queryKey: ['products'] })
-      await queryClient.invalidateQueries({ queryKey: ['overview'] })
-    } catch (e) {
-      setMessage(e instanceof ApiError ? e.message : 'Could not delete the product.')
-    }
-  }
-
-  if (error) return <main><p>Could not load products.</p></main>
-  if (!products) return <main><p>Loading…</p></main>
+  const { t } = useTranslation('admin')
+  const { data: products, error, refetch } = useProducts()
+  const add = (
+    <Button asChild className={BIG_BUTTON}>
+      <Link to="/admin/products/new"><Plus aria-hidden="true" className="size-5" />{t('products.add')}</Link>
+    </Button>
+  )
 
   return (
-    <main>
-      <h1>Products</h1>
-      <p><Link to="/admin/products/new">Add product</Link> · <Link to="/admin/orders">Orders</Link></p>
-      <AdminOverview />
-      <p role="status">{message}</p>
-      <div className="panel">
-        <table>
-          <thead>
-            <tr><th>Name</th><th>Category</th><th>Grade</th><th>Battery</th><th>Price</th><th>Stock</th><th></th></tr>
-          </thead>
-          <tbody>
-            {products.map((p) => (
-              <tr key={p.id}>
-                <td>{p.name}</td>
-                <td>{CATEGORIES[p.category]}</td>
-                <td><GradeBadge grade={p.grade} /></td>
-                <td>{batteryText(p.battery)}</td>
-                <td className="price">{formatMoney(p.price)}</td>
-                <td>{p.stock}</td>
-                <td>
-                  <Link to={`/admin/products/${p.id}/edit`} aria-label={`Edit ${p.name}`}>Edit</Link>{' '}
-                  <button type="button" onClick={() => remove(p)} aria-label={`Delete ${p.name}`}>Delete</button>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-    </main>
+    <div className={`space-y-10 ${ENTER}`}>
+      <AdminNav title={t('products.title')} action={add} />
+      <AdminStats />
+      {error ? (
+        <AdminError retry={refetch} />
+      ) : !products ? (
+        <AdminLoading />
+      ) : products.length === 0 ? (
+        <Empty title={t('products.empty')} hint={t('products.emptyHint')} />
+      ) : (
+        <div className={`${CARD} p-2`}>
+          <Table className="text-base">
+            <TableHeader>
+              <TableRow className="border-border/50 hover:bg-transparent">
+                <Head><span className="sr-only">{t('products.photo')}</span></Head>
+                <Head>{t('products.name')}</Head>
+                <Head>{t('products.category')}</Head>
+                <Head>{t('products.grade')}</Head>
+                <Head>{t('products.battery')}</Head>
+                <Head right>{t('products.price')}</Head>
+                <Head right>{t('products.stock')}</Head>
+                <Head><span className="sr-only">{t('products.actions')}</span></Head>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {products.map((p, i) => (
+                <Row key={p.id} index={i}>
+                  <TableCell className="py-2">
+                    <div className="size-12 overflow-hidden rounded-xl text-[0.6rem] text-muted-foreground *:flex *:size-full! *:items-center *:justify-center *:rounded-none *:object-cover [&_svg]:size-5">
+                      <Photo product={p} />
+                    </div>
+                  </TableCell>
+                  <TableCell className="font-semibold whitespace-normal">{p.name}</TableCell>
+                  <TableCell className="text-muted-foreground">{t(`common:category.${p.category}`)}</TableCell>
+                  <TableCell><GradeBadge grade={p.grade} /></TableCell>
+                  <TableCell className={p.battery === null ? 'text-sm text-muted-foreground' : 'font-mono tabular-nums'}>
+                    {p.battery === null ? t('common:battery.none') : t('products.batteryValue', { value: p.battery })}
+                  </TableCell>
+                  <TableCell className="text-right font-semibold font-mono tabular-nums">{formatMoney(p.price)}</TableCell>
+                  <TableCell className="text-right">
+                    <span className="inline-flex items-center gap-2">
+                      {p.stock === 0 && <Badge variant="outline">{t('common:soldOut')}</Badge>}
+                      {p.stock > 0 && p.stock <= 3 && <Badge variant="secondary">{t('products.low')}</Badge>}
+                      <span className="font-mono tabular-nums">{p.stock}</span>
+                    </span>
+                  </TableCell>
+                  <TableCell className="text-right">
+                    <Button asChild variant="ghost" className="h-11 rounded-full px-4 transition-colors duration-200">
+                      <Link to={`/admin/products/${p.id}/edit`} aria-label={t('products.editLabel', { name: p.name })}>
+                        {t('products.edit')}
+                      </Link>
+                    </Button>
+                  </TableCell>
+                </Row>
+              ))}
+            </TableBody>
+          </Table>
+        </div>
+      )}
+    </div>
   )
 }
