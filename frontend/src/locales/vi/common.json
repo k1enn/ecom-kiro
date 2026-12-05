@@ -1,0 +1,53 @@
+{
+  "grade": {
+    "A": {
+      "label": "Như mới",
+      "meaning": "Ngoại hình và hoạt động như mới, không có vết trầy."
+    },
+    "B": {
+      "label": "Trầy nhẹ",
+      "meaning": "Vài vết nhỏ, phải nhìn gần mới thấy. Hoạt động đầy đủ."
+    },
+    "C": {
+      "label": "Trầy rõ",
+      "meaning": "Có vết trầy hoặc móp dễ thấy. Hoạt động đầy đủ."
+    },
+    "Parts": {
+      "label": "Lấy linh kiện",
+      "meaning": "Không hoạt động đầy đủ. Bán để sửa hoặc lấy linh kiện."
+    }
+  },
+  "category": {
+    "laptop": "Laptop",
+    "dien-thoai": "Điện thoại",
+    "may-tinh-bang": "Máy tính bảng",
+    "phu-kien": "Phụ kiện"
+  },
+  "battery": {
+    "label": "Pin",
+    "none": "Không có pin"
+  },
+  "soldOut": "Hết hàng",
+  "loading": "Đang tải",
+  "loadError": "Không tải được dữ liệu. Hãy kiểm tra máy chủ của cửa hàng rồi thử lại.",
+  "retry": "Thử lại",
+  "backToStore": "Quay lại cửa hàng",
+  "noPhoto": "Không có ảnh",
+  "skipToContent": "Bỏ qua đến nội dung chính",
+  "tagline": "Đồ công nghệ cũ, đã kiểm tra và phân loại",
+  "nav": {
+    "label": "Chính",
+    "store": "Cửa hàng",
+    "admin": "Quản lý"
+  },
+  "cart": "Giỏ hàng ({{units}})",
+  "theme": {
+    "toDark": "Chuyển sang giao diện tối",
+    "toLight": "Chuyển sang giao diện sáng"
+  },
+  "language": {
+    "label": "Ngôn ngữ",
+    "en": "English",
+    "vi": "Tiếng Việt"
+  }
+}

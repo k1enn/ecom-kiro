@@ -1,0 +1,53 @@
+{
+  "grade": {
+    "A": {
+      "label": "Like new",
+      "meaning": "Looks and works like new, no visible marks."
+    },
+    "B": {
+      "label": "Light wear",
+      "meaning": "Small marks you only see up close. Works fully."
+    },
+    "C": {
+      "label": "Visible wear",
+      "meaning": "Clear scratches or dents. Works fully."
+    },
+    "Parts": {
+      "label": "For parts",
+      "meaning": "Does not work fully. Sold for repair or spare parts."
+    }
+  },
+  "category": {
+    "laptop": "Laptop",
+    "dien-thoai": "Phone",
+    "may-tinh-bang": "Tablet",
+    "phu-kien": "Accessory"
+  },
+  "battery": {
+    "label": "Battery",
+    "none": "No battery"
+  },
+  "soldOut": "Sold out",
+  "loading": "Loading",
+  "loadError": "Could not load the data. Check that the shop server is running, then try again.",
+  "retry": "Try again",
+  "backToStore": "Back to store",
+  "noPhoto": "No photo",
+  "skipToContent": "Skip to content",
+  "tagline": "Used tech, checked and graded",
+  "nav": {
+    "label": "Main",
+    "store": "Store",
+    "admin": "Admin"
+  },
+  "cart": "Cart ({{units}})",
+  "theme": {
+    "toDark": "Switch to dark mode",
+    "toLight": "Switch to light mode"
+  },
+  "language": {
+    "label": "Language",
+    "en": "English",
+    "vi": "Tiếng Việt"
+  }
+}

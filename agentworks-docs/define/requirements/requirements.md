@@ -35,6 +35,11 @@ Sign in, online payment, discount codes, serial numbers, image upload, email, da
 | Admin API | No sign in, same API as the store | The brief says no sign in is needed |
 | Photos | Served by the backend at `/images`, straight from `seed/images/` | `docs/TECH_STACK.md` |
 | Test data | pytest and Playwright each use a database of their own | Tests never change the owner's data |
+| Components (added mid-flow) | shadcn/ui on Tailwind v4 | Asked by the user. Ready, accessible components instead of hand made ones |
+| Colors (added mid-flow) | Only the 7 colors given by the user: 101C29, 0A1C3D, 2868C6, 91D2F4, CBA2EA, 3F3381, 1D1F5A, plus mixes of them with white. Fonts, shapes and tone stay as in `docs/BRAND.md` | Asked by the user. This differs from the colors in `docs/BRAND.md` |
+| Light and dark mode (added mid-flow) | A toggle in the header, the choice is remembered, the first visit follows the system setting | Asked by the user |
+| Languages (added mid-flow) | English and Vietnamese from JSON files in `frontend/src/locales`, frontend only, English first | Asked by the user. Product names and descriptions are never translated |
+| Accessibility (added mid-flow) | Labels, keyboard use, visible focus, announced errors, text contrast of at least 4.5 to 1, meaning never by color alone | Asked by the user |
 
 ## Success criteria
 The 8 criteria in `docs/requirements.md` are the acceptance test for this build.

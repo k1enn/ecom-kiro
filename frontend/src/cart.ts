@@ -2,7 +2,8 @@ import type { Product } from './api'
 
 export type Cart = Record<string, number>
 
-export const shippingFee = (subtotal: number) => (subtotal >= 500000 ? 0 : 30000)
+export const FREE_SHIPPING_FROM = 500000
+export const shippingFee = (subtotal: number) => (subtotal >= FREE_SHIPPING_FROM ? 0 : 30000)
 
 // Prices and stock always come from the product list; lines for products that no longer exist are dropped.
 export function summarize(cart: Cart, products: Product[]) {
