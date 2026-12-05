@@ -90,3 +90,77 @@ for everything include commit and push"
 **Context**: Ownership change. Backend belongs to the user's teammates from this point.
 
 ---
+
+## Implementation - store and admin pages done
+**Timestamp**: 2026-12-05T03:22:00Z
+**User Message**: none
+**Agent Reply**: "Store, cart, checkout, confirmation and admin pages built. Frontend build clean, Vitest 4 passed. The Playwright order test passed in a Chromium based browser through a throwaway config, because Google Chrome is not installed on this machine. The committed config keeps channel 'chrome'."
+**Context**: Implementation, steps 3 to 5 marked done in execution-plan.md.
+
+---
+
+## Mid-flow change - palette, dark mode, languages, component library
+**Timestamp**: about 2026-12-05T03:24:00Z
+**User Message**: "using only this color pallet for dark / light mode toggle and a11y and languages changes frontend only with json for VNese / English. Using shadcn or any components lib your choice to make UI better without manually coding" (with 1 pasted image: a palette of 7 colors, 101C29, 0A1C3D, 2868C6, 91D2F4, CBA2EA, 3F3381, 1D1F5A)
+**Agent Reply**: "Stopped the 4 polish workers that had just started, since this replaces their brief. Chose shadcn/ui on Tailwind, because all of its colors are tokens in 1 file, so the 7 colors can be the only source."
+**Context**: Scope change by the user. The palette replaces the colors of docs/BRAND.md. Dark mode was listed as not needed in docs/requirements.md and is now asked for by the user.
+
+---
+
+## Mid-flow change - shadcn within the requirements
+**Timestamp**: about 2026-12-05T03:27:00Z
+**User Message**: "using shadcn but following requirements UI \"https://github.com/kenzy-tran/take-ownership-challenge/blob/main/docs/requirements.md\" and its tech stack"
+**Agent Reply**: "Set up Tailwind v4, shadcn/ui and react-i18next inside frontend/. Wrote the 7 colors into the shadcn tokens for light and dark mode. Started 4 workers on separate files: shell with theme and language toggles, store pages, buying pages, admin pages. Every page keeps the features of docs/requirements.md. Fonts, shapes and tone still follow docs/BRAND.md. The stack of docs/TECH_STACK.md is unchanged: TypeScript, React, Vite."
+**Context**: Step 5a of the execution plan is now a rebuild of the interface with shadcn/ui, 2 color modes and 2 languages. Open point told to the user: success criterion 8 asks for the BRAND.md colors, and the user's palette differs from them.
+
+---
+
+## Mid-flow change - look judged too plain
+**Timestamp**: about 2026-12-05T03:38:00Z
+**User Message**: "it too ugly using /ux-ui-pro-max to improve its UI"
+**Agent Reply**: "Ran the ui-ux-pro-max design skill for a marketplace shop and looked at the pages in light and dark mode. Found them correct but flat, pale and small. Wrote a design upgrade: bold dark blocks for header, home hero and footer, larger type, soft colored shadows, one main action per screen, trust points with icons, stat cards in admin."
+**Context**: Step 5a, second round.
+
+---
+
+## Mid-flow change - no mono font, animations
+**Timestamp**: about 2026-12-05T03:41:00Z
+**User Message**: "dont use any mono font
+animations"
+**Agent Reply**: "Removed the mono font from the design: prices and codes use the normal font with tabular numbers. Read the second line as a wish for animations and added quick entrance, hover and press animations, with one global switch that turns them off for people who ask their system for less motion."
+**Context**: Step 5a, second round. Assumption recorded: 'animations' was read as 'add animations'. This overrides the mono font rule of docs/BRAND.md.
+
+---
+
+## Mid-flow change - sleek modern feel
+**Timestamp**: about 2026-12-05T03:42:00Z
+**User Message**: "sleek modern look and feels"
+**Agent Reply**: "Added the direction to the design upgrade: roomy layout, few boxes, large confident type, soft geometry, subtle depth, a slightly see-through sticky header, smooth small interactions, one accent per screen."
+**Context**: Step 5a, second round.
+
+---
+
+## Implementation - shadcn rebuild checked
+**Timestamp**: 2026-12-05T03:43:00Z
+**User Message**: none
+**Agent Reply**: "All pages rebuilt with shadcn/ui, light and dark mode, English and Vietnamese. Frontend build clean, Vitest 4 passed, the Playwright order test passed in a Chromium based browser through a throwaway config. Then the 4 workers started the design upgrade round on the same separate files."
+**Context**: Step 5a, first round done and staged for commit.
+
+---
+
+## Mid-flow change - mono font back, as in BRAND.md
+**Timestamp**: about 2026-12-05T03:50:00Z
+**User Message**: "following BRAND.md \"No mono font goes against docs/BRAND.md, which asks for JetBrains Mono for numbers. I followed u.\" skip my"
+**Agent Reply**: "Took back the no mono font rule. Numbers, prices and order codes use JetBrains Mono again, as docs/BRAND.md asks. Restored the font in index.html and index.css, put it back on numbers in the finished header and admin files, and told the 2 workers still running to do the same in their pages."
+**Context**: Step 5a, second round. The earlier instruction 'dont use any mono font' is withdrawn by the user. Colors still follow the user's 7 color palette.
+
+---
+
+## Mid-flow change - flat only, no photo background
+**Timestamp**: about 2026-12-05T03:55:00Z
+**User Message**: "remove the images background color completely, check if it goes agaisnt any rules
+remove every gradient glowing, only flat"
+**Agent Reply**: "Removed the color behind product photos in the interface. Removed every shadow, blur and glow from the header, admin pages and shared components, and told the 2 workers still running to do the same in the store and buying pages. Rule check: removing the color behind photos breaks no rule. The white background inside 3 photo files was not touched, because the challenge rules say not to edit seed/, and seed/images/CREDITS.md says those photos were saved with a white fill."
+**Context**: Step 5a, second round. Flat design replaces the shadows and glow of the first upgrade. This also matches docs/BRAND.md, which says to avoid gradient fills.
+
+---

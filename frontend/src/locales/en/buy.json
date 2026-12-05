@@ -1,0 +1,53 @@
+{
+  "subtotal": "Subtotal",
+  "shipping": "Shipping",
+  "total": "Total",
+  "free": "Free",
+  "cart": {
+    "title": "Cart",
+    "empty": "Your cart is empty.",
+    "emptyHint": "Browse the store and add a device you like.",
+    "each": "{{price}} each",
+    "quantity": "Quantity of {{name}}",
+    "remove": "Remove",
+    "removeLabel": "Remove {{name}}",
+    "soldOut": "Sold out. Remove this item to continue.",
+    "onlyLeft": "Only {{count}} in stock. Lower the quantity to continue.",
+    "summary": "Summary",
+    "freeShippingAway": "Add {{amount}} more for free shipping.",
+    "freeShipping": "Shipping is free for this order.",
+    "fixFirst": "Fix the items marked in your cart before checkout.",
+    "checkout": "Checkout"
+  },
+  "checkout": {
+    "title": "Checkout",
+    "details": "Your details",
+    "name": "Name",
+    "phone": "Phone",
+    "email": "Email",
+    "address": "Address",
+    "required": {
+      "name": "Enter your name.",
+      "phone": "Enter your phone number.",
+      "email": "Enter your email.",
+      "address": "Enter your address."
+    },
+    "phoneInvalid": "Enter a 10 digit phone number that starts with 0.",
+    "emailInvalid": "Enter an email like name@domain.com.",
+    "placeOrder": "Place order",
+    "sending": "Placing order…",
+    "failed": "Could not place the order. Please try again.",
+    "summary": "Your order",
+    "payOnDelivery": "Pay on delivery. You pay when the order arrives, there is no online payment.",
+    "problem": "Some items in your cart are above the stock we have.",
+    "backToCart": "Back to cart"
+  },
+  "confirmation": {
+    "title": "Order placed",
+    "intro": "Thank you. We have received your order.",
+    "code": "Order code",
+    "next": "The shop will call you to confirm the delivery. You pay when the order arrives.",
+    "notFound": "Order not found",
+    "notFoundText": "There is no order with the code {{code}}. Check the link and try again."
+  }
+}

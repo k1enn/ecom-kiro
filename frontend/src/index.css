@@ -1,78 +1,152 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+    --font-heading: var(--font-sans);
+    --font-sans: 'Instrument Sans', system-ui, sans-serif;
+    --font-serif: 'Instrument Serif', serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    --color-ring: var(--ring);
+    --color-input: var(--input);
+    --color-border: var(--border);
+    --color-destructive: var(--destructive);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-accent: var(--accent);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-muted: var(--muted);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-secondary: var(--secondary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-primary: var(--primary);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-popover: var(--popover);
+    --color-card-foreground: var(--card-foreground);
+    --color-card: var(--card);
+    --color-foreground: var(--foreground);
+    --color-background: var(--background);
+    --color-hero: var(--hero);
+    --color-hero-foreground: var(--hero-foreground);
+    --color-hero-accent: var(--hero-accent);
+    --color-hero-muted: var(--hero-muted);
+    --color-grade-a: var(--grade-a);
+    --color-grade-a-foreground: var(--grade-a-foreground);
+    --color-grade-b: var(--grade-b);
+    --color-grade-b-foreground: var(--grade-b-foreground);
+    --color-grade-c: var(--grade-c);
+    --color-grade-c-foreground: var(--grade-c-foreground);
+    --color-grade-parts: var(--grade-parts);
+    --color-grade-parts-foreground: var(--grade-parts-foreground);
+    --radius-sm: calc(var(--radius) * 0.6);
+    --radius-md: calc(var(--radius) * 0.8);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) * 1.4);
+    --radius-2xl: calc(var(--radius) * 1.8);
+}
+
+/* Every color below is one of the 7 palette colors, or one of them mixed with white or made see-through. */
 :root {
-  color-scheme: light;
-  --sea-green: #06d6a0;
-  --sea-green-dark: #04745a;
-  --marigold: #ffc145;
-  --marigold-dark: #8a5a00;
-  --coral: #f78c6b;
-  --cerulean: #118ab2;
-  --raspberry: #ef476f;
-  --raspberry-dark: #b3123b;
-  --midnight: #073b4c;
-  --sea-mist: #cdd8db;
-  --page: #f0f4f5;
-  --panel: #ffffff;
-  font-family: 'Instrument Sans', system-ui, sans-serif;
-  color: var(--midnight);
-  background: var(--page);
+    --ink: #101c29;
+    --navy: #0a1c3d;
+    --blue: #2868c6;
+    --sky: #91d2f4;
+    --lilac: #cba2ea;
+    --violet: #3f3381;
+    --indigo: #1d1f5a;
+    --paper: color-mix(in oklab, var(--sky) 8%, white);
+
+    --radius: 0.75rem;
+
+    /* Bold block areas: header, home hero, footer. Dark in both modes, so they carry the look of the palette. */
+    --hero: var(--navy);
+    --hero-foreground: var(--paper);
+    --hero-accent: var(--lilac);
+    --hero-muted: var(--sky);
+
+    /* Grade badges keep the same pairs in both modes. Each pair passes WCAG AA for text. */
+    --grade-a: var(--blue);
+    --grade-a-foreground: var(--paper);
+    --grade-b: var(--sky);
+    --grade-b-foreground: var(--navy);
+    --grade-c: var(--lilac);
+    --grade-c-foreground: var(--indigo);
+    --grade-parts: var(--violet);
+    --grade-parts-foreground: var(--paper);
+
+    --background: color-mix(in oklab, var(--sky) 14%, white);
+    --foreground: var(--ink);
+    --card: color-mix(in oklab, var(--sky) 3%, white);
+    --card-foreground: var(--ink);
+    --popover: var(--paper);
+    --popover-foreground: var(--ink);
+    --primary: var(--blue);
+    --primary-foreground: var(--paper);
+    --secondary: color-mix(in oklab, var(--lilac) 40%, white);
+    --secondary-foreground: var(--indigo);
+    --muted: color-mix(in oklab, var(--sky) 35%, white);
+    --muted-foreground: var(--violet);
+    --accent: color-mix(in oklab, var(--sky) 50%, white);
+    --accent-foreground: var(--navy);
+    --destructive: var(--indigo);
+    --border: color-mix(in oklab, var(--blue) 25%, white);
+    --input: color-mix(in oklab, var(--violet) 60%, white);
+    --ring: var(--blue);
 }
 
-body { margin: 0; }
-main { max-width: 1100px; margin: 0 auto; padding: 24px; }
-main.panel { margin-top: 24px; }
-a { color: var(--sea-green-dark); }
-:focus-visible { outline: 3px solid var(--cerulean); outline-offset: 2px; }
-
-.header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 16px 24px;
+.dark {
+    --hero: var(--indigo);
+    --background: var(--ink);
+    --foreground: color-mix(in oklab, var(--sky) 30%, white);
+    --card: var(--navy);
+    --card-foreground: color-mix(in oklab, var(--sky) 30%, white);
+    --popover: var(--navy);
+    --popover-foreground: color-mix(in oklab, var(--sky) 30%, white);
+    --primary: var(--sky);
+    --primary-foreground: var(--navy);
+    --secondary: var(--violet);
+    --secondary-foreground: var(--paper);
+    --muted: var(--indigo);
+    --muted-foreground: var(--sky);
+    --accent: var(--indigo);
+    --accent-foreground: var(--paper);
+    --destructive: var(--lilac);
+    --border: color-mix(in oklab, var(--sky) 20%, transparent);
+    --input: color-mix(in oklab, var(--sky) 50%, transparent);
+    --ring: var(--sky);
 }
-.header .brand { font-weight: 600; font-size: 1.25rem; color: var(--midnight); text-decoration: none; }
-.header nav { display: flex; gap: 20px; }
 
-.panel { background: var(--panel); border-radius: 12px; padding: 16px; }
-
-.grid {
-  list-style: none;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 16px;
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    color-scheme: light;
+  }
+  html.dark {
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-background text-base text-foreground antialiased;
+  }
+  a, button, select, summary, [role='button'] {
+    @apply cursor-pointer;
+  }
+  button:disabled {
+    @apply cursor-not-allowed;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-ring;
+  }
 }
-.grid h2 { font-size: 1rem; margin: 8px 0; }
 
-.photo { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; }
-.placeholder { display: grid; place-items: center; background: var(--page); color: var(--midnight); }
-.product { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
-meter { width: 120px; margin-left: 8px; vertical-align: middle; }
-
-.price { font-family: 'JetBrains Mono', monospace; font-weight: 600; }
-.badge { display: inline-block; padding: 2px 8px; border-radius: 6px; font-weight: 600; font-size: 0.875rem; }
-.sold-out { color: #fff; background: var(--raspberry-dark); display: inline-block; padding: 2px 8px; border-radius: 6px; }
-.problem { color: var(--raspberry-dark); margin: 4px 0; }
-
-.filters { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; }
-label { display: flex; flex-direction: column; gap: 4px; font-weight: 600; }
-.product label { display: inline-flex; flex-direction: row; align-items: center; gap: 8px; }
-input, select, textarea, button, .button {
-  font: inherit;
-  padding: 8px 10px;
-  border-radius: 8px;
-  border: 1px solid var(--sea-mist);
-  background: #fff;
-  color: var(--midnight);
+/* One switch for everyone who asks their system for less motion. */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
-button, .button { background: var(--sea-green); border-color: var(--sea-green); font-weight: 600; cursor: pointer; text-decoration: none; display: inline-block; }
-button:disabled { opacity: 0.6; cursor: wait; }
-.form { display: grid; gap: 16px; max-width: 480px; }
-
-table { width: 100%; border-collapse: collapse; }
-th, td { text-align: left; padding: 8px; vertical-align: top; }
-thead th { color: var(--sea-green-dark); }
-tbody tr:nth-child(odd) { background: var(--page); }
-.totals { display: grid; grid-template-columns: max-content max-content; gap: 4px 24px; }
-.totals dd { margin: 0; }

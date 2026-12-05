@@ -1,0 +1,53 @@
+{
+  "subtotal": "Tạm tính",
+  "shipping": "Phí giao hàng",
+  "total": "Tổng cộng",
+  "free": "Miễn phí",
+  "cart": {
+    "title": "Giỏ hàng",
+    "empty": "Giỏ hàng của bạn đang trống.",
+    "emptyHint": "Xem cửa hàng và thêm thiết bị bạn thích.",
+    "each": "{{price}} / cái",
+    "quantity": "Số lượng {{name}}",
+    "remove": "Xóa",
+    "removeLabel": "Xóa {{name}}",
+    "soldOut": "Đã hết hàng. Hãy xóa sản phẩm này để tiếp tục.",
+    "onlyLeft": "Chỉ còn {{count}} cái. Hãy giảm số lượng để tiếp tục.",
+    "summary": "Tóm tắt",
+    "freeShippingAway": "Mua thêm {{amount}} để được miễn phí giao hàng.",
+    "freeShipping": "Đơn hàng này được miễn phí giao hàng.",
+    "fixFirst": "Hãy sửa các sản phẩm được đánh dấu trong giỏ trước khi thanh toán.",
+    "checkout": "Thanh toán"
+  },
+  "checkout": {
+    "title": "Thanh toán",
+    "details": "Thông tin của bạn",
+    "name": "Họ tên",
+    "phone": "Số điện thoại",
+    "email": "Email",
+    "address": "Địa chỉ",
+    "required": {
+      "name": "Vui lòng nhập họ tên.",
+      "phone": "Vui lòng nhập số điện thoại.",
+      "email": "Vui lòng nhập email.",
+      "address": "Vui lòng nhập địa chỉ."
+    },
+    "phoneInvalid": "Số điện thoại gồm 10 chữ số và bắt đầu bằng 0.",
+    "emailInvalid": "Vui lòng nhập email đúng dạng, ví dụ name@domain.com.",
+    "placeOrder": "Đặt hàng",
+    "sending": "Đang đặt hàng…",
+    "failed": "Không đặt được hàng. Vui lòng thử lại.",
+    "summary": "Đơn hàng của bạn",
+    "payOnDelivery": "Thanh toán khi nhận hàng. Bạn trả tiền khi nhận được hàng, không cần thanh toán trực tuyến.",
+    "problem": "Một số sản phẩm trong giỏ vượt quá số lượng còn trong kho.",
+    "backToCart": "Quay lại giỏ hàng"
+  },
+  "confirmation": {
+    "title": "Đã đặt hàng",
+    "intro": "Cảm ơn bạn. Chúng tôi đã nhận được đơn hàng.",
+    "code": "Mã đơn hàng",
+    "next": "Cửa hàng sẽ gọi cho bạn để xác nhận giao hàng. Bạn thanh toán khi nhận hàng.",
+    "notFound": "Không tìm thấy đơn hàng",
+    "notFoundText": "Không có đơn hàng nào với mã {{code}}. Hãy kiểm tra lại đường dẫn."
+  }
+}

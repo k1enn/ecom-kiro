@@ -1,11 +1,13 @@
+import { useTranslation } from 'react-i18next'
 import type { Grade } from '../api'
-import { GRADES } from '../labels'
+import { Badge } from '@/components/ui/badge'
+import { GRADE_CLASS } from '../labels'
 
 export default function GradeBadge({ grade }: { grade: Grade }) {
-  const { label, bg, fg } = GRADES[grade]
+  const { t } = useTranslation()
   return (
-    <span className="badge" style={{ background: bg, color: fg }}>
-      {grade} · {label}
-    </span>
+    <Badge className={`h-auto rounded-md border-transparent px-2.5 py-1 text-xs font-semibold ${GRADE_CLASS[grade]}`}>
+      {grade} · {t(`grade.${grade}.label`)}
+    </Badge>
   )
 }
