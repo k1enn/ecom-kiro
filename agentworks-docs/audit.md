@@ -188,3 +188,27 @@ remove every gradient glowing, only flat"
 **Context**: Step 5a, second round. Flat design replaces the shadows and glow of the first upgrade. This also matches docs/BRAND.md, which says to avoid gradient fills.
 
 ---
+
+## Implementation - database and backend hardening
+**Timestamp**: 2026-12-05T03:24:00Z
+**User Message**: "tiến hành làm db và backend" (with 1 attached file: take-ownership-kiro-technical-handoff-vi.pdf)
+**Agent Reply**: "Added DB check constraints and indexes, seed validation, routers split, search/filter/sort, delete product, order status with one-time restock, lookup by phone, overview, phone/email validation. pytest 52 passed."
+**Context**: Implementation, backend unit.
+
+---
+
+## Implementation - Docker deploy setup
+**Timestamp**: 2026-12-05T03:33:00Z
+**User Message**: "$ck-plan sau đó nhớ set up cho tôi docker file, dockerignore, docker compose để deploy"
+**Agent Reply**: "Plan in plans/261205-1032-docker-deploy-setup. Added SPA serving in FastAPI, Dockerfile, .dockerignore, docker-compose.yml. pytest 56 passed. Image build not verified: Docker Hub and ghcr.io unreachable from this machine (Bad Gateway, TLS timeout)."
+**Context**: Implementation, deploy files.
+
+---
+
+## Commit request
+**Timestamp**: 2026-12-05T03:50:00Z
+**User Message**: "commit khi xong"
+**Agent Reply**: "Work was committed as 27ab7af. Removed tracked .omc/ tool state in 2ba41b2."
+**Context**: Git.
+
+---
