@@ -1,0 +1,17 @@
+{
+  "name": "ecom-kiro",
+  "private": true,
+  "workspaces": [
+    "frontend"
+  ],
+  "scripts": {
+    "postinstall": "uv sync",
+    "dev": "concurrently -k -n api,web \"uv run uvicorn backend.app.main:app --port 8000\" \"npm run dev -w frontend\"",
+    "seed": "uv run python -m backend.seed",
+    "test": "npm run test -w frontend && uv run pytest && playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "concurrently": "^10.1.0"
+  }
+}
