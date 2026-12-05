@@ -1,15 +1,16 @@
 from typing import Annotated, Literal
 
-from pydantic import BaseModel, Field, NonNegativeInt, PositiveInt, StringConstraints, model_validator
+from pydantic import BaseModel, EmailStr, Field, NonNegativeInt, PositiveInt, StringConstraints, model_validator
 
-from backend.seed import SEED_DIR
+from backend.app.db import SEED_DIR
 
 NonBlank = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)]
-
+Phone = Annotated[str, StringConstraints(strip_whitespace=True, pattern=r"^0\d{9}$")]
+Status = Literal["New", "Shipping", "Completed", "Cancelled"]
 
 def list_images() -> list[str]:
+    """Photo paths a product may use. Only these exact strings pass validation, which blocks path tricks."""
     return sorted(f"images/{p.name}" for p in (SEED_DIR / "images").glob("*.jpg"))
-
 
 class ProductIn(BaseModel):
     name: NonBlank
@@ -29,19 +30,19 @@ class ProductIn(BaseModel):
             raise ValueError("image must be one of GET /api/images")
         return self
 
-
 class Customer(BaseModel):
     name: NonBlank
-    phone: NonBlank
-    email: NonBlank
+    phone: Phone
+    email: EmailStr
     address: NonBlank
-
 
 class Line(BaseModel):
     product_id: str
     quantity: PositiveInt
 
-
 class OrderIn(BaseModel):
     customer: Customer
     items: Annotated[list[Line], Field(min_length=1)]
+
+class StatusIn(BaseModel):
+    status: Status

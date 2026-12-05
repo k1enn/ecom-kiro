@@ -1,0 +1,15 @@
+services:
+  app:
+    build: .
+    image: take-ownership:latest
+    ports:
+      - "${PORT:-8000}:8000"
+    environment:
+      SHOP_DB: /data/shop.db
+    volumes:
+      # Orders and product edits survive restarts and rebuilds.
+      - shop-data:/data
+    restart: unless-stopped
+
+volumes:
+  shop-data:

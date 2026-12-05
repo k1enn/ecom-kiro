@@ -1,0 +1,39 @@
+# Dependencies and build output are rebuilt inside the image
+node_modules
+**/node_modules
+.venv
+frontend/dist
+**/__pycache__
+**/*.pyc
+.pytest_cache
+
+# Local data: the image must never ship the owner's database
+*.db
+*.sqlite
+
+# Tests, tooling and docs not needed at runtime
+backend/tests
+e2e
+test-results
+playwright-report
+playwright.config.ts
+plans
+agentworks-docs
+assets
+.kiro
+.omc
+.claude
+.git
+.gitignore
+*.md
+!seed/images/CREDITS.md
+
+# Secrets and OS noise
+.env
+.env.*
+.DS_Store
+
+# Docker files themselves
+Dockerfile
+docker-compose*.yml
+.dockerignore

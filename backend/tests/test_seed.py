@@ -9,7 +9,7 @@ os.environ["SHOP_DB"] = str(Path(tempfile.mkdtemp()) / "test.db")
 from fastapi.testclient import TestClient  # noqa: E402
 
 from backend.app.main import app  # noqa: E402
-from backend.seed import SEED_DIR  # noqa: E402
+from backend.app.db import SEED_DIR  # noqa: E402
 
 FIELDS = ("id", "name", "category", "grade", "battery", "price", "stock")
 
