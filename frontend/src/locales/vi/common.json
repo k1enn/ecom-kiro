@@ -38,7 +38,8 @@
   "nav": {
     "label": "Chính",
     "store": "Cửa hàng",
-    "admin": "Quản lý"
+    "admin": "Quản lý",
+    "lookup": "Đơn của tôi"
   },
   "cart": "Giỏ hàng ({{units}})",
   "theme": {

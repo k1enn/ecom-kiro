@@ -20,7 +20,12 @@
     "batteryValue": "{{value}}%",
     "low": "Sắp hết",
     "edit": "Sửa",
-    "editLabel": "Sửa {{name}}"
+    "editLabel": "Sửa {{name}}",
+    "delete": "Xóa",
+    "deleteLabel": "Xóa {{name}}",
+    "deleteConfirm": "Xóa \"{{name}}\"? Không thể hoàn tác.",
+    "deleted": "Đã xóa {{name}}.",
+    "deleteError": "Không xóa được sản phẩm. Vui lòng thử lại."
   },
   "form": {
     "addTitle": "Thêm sản phẩm",
@@ -62,6 +67,10 @@
     "status": "Trạng thái",
     "created": "Ngày tạo",
     "item": "{{quantity}} × {{name}}",
+    "statusLabel": "Trạng thái đơn {{code}}",
+    "cancelConfirm": "Hủy đơn {{code}}? Hàng sẽ được trả về kho và không thể mở lại đơn.",
+    "statusChanged": "Đơn {{code}} đã chuyển sang {{status}}.",
+    "statusError": "Không đổi được trạng thái. Vui lòng thử lại.",
     "statusName": {
       "New": "Mới",
       "Shipping": "Đang giao",

@@ -58,5 +58,10 @@
     "cart": "Cart",
     "details": "Your details",
     "done": "Done"
+  },
+  "lookup": {
+    "title": "Find your orders",
+    "search": "Find",
+    "none": "No orders use this phone number."
   }
 }

@@ -12,6 +12,7 @@ import Cart from './pages/Cart'
 import Checkout from './pages/Checkout'
 import Confirmation from './pages/Confirmation'
 import Home from './pages/Home'
+import OrderLookup from './pages/OrderLookup'
 import Product from './pages/Product'
 import './i18n'
 import './index.css'
@@ -42,6 +43,7 @@ createRoot(document.getElementById('root')!).render(
                 <Route path="/products/:id" element={<Product />} />
                 <Route path="/cart" element={<Cart />} />
                 <Route path="/checkout" element={<Checkout />} />
+                <Route path="/orders/lookup" element={<OrderLookup />} />
                 <Route path="/orders/:code" element={<Confirmation />} />
                 <Route path="/admin/products" element={<AdminProducts />} />
                 <Route path="/admin/products/new" element={<AdminProductForm />} />

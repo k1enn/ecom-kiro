@@ -12,6 +12,7 @@ export default function Header() {
   const { pathname } = useLocation()
   const links = [
     { to: '/', label: t('nav.store'), current: pathname === '/' || pathname.startsWith('/products') },
+    { to: '/orders/lookup', label: t('nav.lookup'), current: pathname === '/orders/lookup' },
     { to: '/admin/products', label: t('nav.admin'), current: pathname.startsWith('/admin') },
   ]
   return (

@@ -38,7 +38,8 @@
   "nav": {
     "label": "Main",
     "store": "Store",
-    "admin": "Admin"
+    "admin": "Admin",
+    "lookup": "My orders"
   },
   "cart": "Cart ({{units}})",
   "theme": {

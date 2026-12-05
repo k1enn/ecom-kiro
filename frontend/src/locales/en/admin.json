@@ -20,7 +20,12 @@
     "batteryValue": "{{value}}%",
     "low": "Low",
     "edit": "Edit",
-    "editLabel": "Edit {{name}}"
+    "editLabel": "Edit {{name}}",
+    "delete": "Delete",
+    "deleteLabel": "Delete {{name}}",
+    "deleteConfirm": "Delete \"{{name}}\"? This can't be undone.",
+    "deleted": "Deleted {{name}}.",
+    "deleteError": "Could not delete the product. Please try again."
   },
   "form": {
     "addTitle": "Add product",
@@ -62,6 +67,10 @@
     "status": "Status",
     "created": "Created",
     "item": "{{quantity}} × {{name}}",
+    "statusLabel": "Status of {{code}}",
+    "cancelConfirm": "Cancel order {{code}}? Its items go back in stock, and it can't be reopened.",
+    "statusChanged": "Order {{code}} is now {{status}}.",
+    "statusError": "Could not change the status. Please try again.",
     "statusName": {
       "New": "New",
       "Shipping": "Shipping",

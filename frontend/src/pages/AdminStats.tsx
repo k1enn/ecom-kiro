@@ -1,22 +1,20 @@
 import { useQuery } from '@tanstack/react-query'
 import { Banknote, PackageOpen, ReceiptText } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
-import { getOrders, useProducts } from '../api'
+import { getOverview } from '../api'
 import { formatMoney } from '../money'
 import { Skeleton } from '@/components/ui/skeleton'
 import { CARD } from './AdminNav'
 
-// Revenue, order count and low stock, computed in the browser from the lists the pages already load.
+// Revenue, order count and low stock come from the backend, which owns those rules.
 export default function AdminStats() {
   const { t } = useTranslation('admin')
-  const { data: products } = useProducts()
-  const { data: orders } = useQuery({ queryKey: ['orders'], queryFn: getOrders })
-  const ready = products && orders
+  const { data: ready } = useQuery({ queryKey: ['overview'], queryFn: getOverview })
   const stats = ready
     ? [
-        { label: t('stats.revenue'), value: formatMoney(orders.filter((o) => o.status !== 'Cancelled').reduce((s, o) => s + o.total, 0)), Icon: Banknote },
-        { label: t('stats.orders'), value: orders.length, Icon: ReceiptText },
-        { label: t('stats.lowStock'), value: products.filter((p) => p.stock <= 3).length, Icon: PackageOpen },
+        { label: t('stats.revenue'), value: formatMoney(ready.revenue), Icon: Banknote },
+        { label: t('stats.orders'), value: ready.order_count, Icon: ReceiptText },
+        { label: t('stats.lowStock'), value: ready.low_stock.length, Icon: PackageOpen },
       ]
     : []
 

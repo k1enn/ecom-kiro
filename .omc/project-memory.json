@@ -42,8 +42,8 @@
     "runtime": null
   },
   "build": {
-    "buildCommand": "npm install --ignore-scripts --no-audit --no-fund > $KIROCREW_SCRATCH/npmi.log 2>&1; echo install=$?; npm test -w frontend --silent 2>&1 | tail -6; npx tsc -p frontend --noEmit 2>&1 | tail -3; echo tsc=$?",
-    "testCommand": "tail -3 $KIROCREW_SCRATCH/npmi.log; (npm test -w frontend > $KIROCREW_SCRATCH/vt.log 2>&1; echo vitest=$?); tail -6 $KIROCREW_SCRATCH/vt.log",
+    "buildCommand": "OUT=$KIROCREW_SCRATCH/webbuild && npm run build -w frontend -- --outDir $OUT --emptyOutDir > $KIROCREW_SCRATCH/web.log 2>&1; echo build=$?; grep -n \"error\" $KIROCREW_SCRATCH/web.log | head; npx -w frontend vitest run > $KIROCREW_SCRATCH/vt.log 2>&1; echo vitest=$?; tail -4 $KIROCREW_SCRATCH/vt.log; uv run pytest -q backend > $KIROCREW_SCRATCH/py.log 2>&1; echo pytest=$?; tail -2 $KIROCREW_SCRATCH/py.log",
+    "testCommand": "OUT=$KIROCREW_SCRATCH/webbuild && npm run build -w frontend -- --outDir $OUT --emptyOutDir > $KIROCREW_SCRATCH/web.log 2>&1; echo build=$?; grep -n \"error\" $KIROCREW_SCRATCH/web.log | head; npx -w frontend vitest run > $KIROCREW_SCRATCH/vt.log 2>&1; echo vitest=$?; tail -4 $KIROCREW_SCRATCH/vt.log; uv run pytest -q backend > $KIROCREW_SCRATCH/py.log 2>&1; echo pytest=$?; tail -2 $KIROCREW_SCRATCH/py.log",
     "lintCommand": "ruff check",
     "devCommand": "npm run dev",
     "scripts": {
@@ -188,9 +188,27 @@
   },
   "hotPaths": [
     {
+      "path": "frontend/src/pages/AdminOrders.tsx",
+      "accessCount": 5,
+      "lastAccessed": 1796444395644,
+      "type": "file"
+    },
+    {
+      "path": "frontend/src/pages/AdminProducts.tsx",
+      "accessCount": 5,
+      "lastAccessed": 1796444395887,
+      "type": "file"
+    },
+    {
       "path": "backend/app/main.py",
       "accessCount": 4,
       "lastAccessed": 1796441662483,
+      "type": "file"
+    },
+    {
+      "path": "frontend/src/locales/en/admin.json",
+      "accessCount": 3,
+      "lastAccessed": 1796444355060,
       "type": "file"
     },
     {
@@ -215,6 +233,12 @@
       "path": "plans/261205-1032-docker-deploy-setup/phase-03-docker-compose-and-verify.md",
       "accessCount": 2,
       "lastAccessed": 1796441645344,
+      "type": "file"
+    },
+    {
+      "path": "frontend/src/locales/vi/admin.json",
+      "accessCount": 2,
+      "lastAccessed": 1796444355529,
       "type": "file"
     },
     {
@@ -308,9 +332,9 @@
       "type": "file"
     },
     {
-      "path": "frontend/src/locales/en/admin.json",
+      "path": "frontend/src/pages/AdminStats.tsx",
       "accessCount": 1,
-      "lastAccessed": 1796443852163,
+      "lastAccessed": 1796444395347,
       "type": "file"
     }
   ],

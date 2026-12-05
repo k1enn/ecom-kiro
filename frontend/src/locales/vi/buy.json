@@ -58,5 +58,10 @@
     "cart": "Giỏ hàng",
     "details": "Thông tin của bạn",
     "done": "Hoàn tất"
+  },
+  "lookup": {
+    "title": "Tra cứu đơn hàng",
+    "search": "Tìm",
+    "none": "Không có đơn nào dùng số điện thoại này."
   }
 }

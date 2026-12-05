@@ -1,7 +1,9 @@
-import { Plus } from 'lucide-react'
+import { useState } from 'react'
+import { useQueryClient } from '@tanstack/react-query'
+import { Plus, Trash2 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
-import { useProducts } from '../api'
+import { ApiError, deleteProduct, useProducts, type Product } from '../api'
 import GradeBadge from '../components/GradeBadge'
 import Photo from '../components/Photo'
 import { formatMoney } from '../money'
@@ -19,11 +21,26 @@ export default function AdminProducts() {
       <Link to="/admin/products/new"><Plus aria-hidden="true" className="size-5" />{t('products.add')}</Link>
     </Button>
   )
+  const queryClient = useQueryClient()
+  const [message, setMessage] = useState('')
+
+  async function remove(p: Product) {
+    if (!window.confirm(t('products.deleteConfirm', { name: p.name }))) return
+    try {
+      await deleteProduct(p.id)
+      setMessage(t('products.deleted', { name: p.name }))
+      await Promise.all(['products', 'overview'].map((key) => queryClient.invalidateQueries({ queryKey: [key] })))
+    } catch (e) {
+      // 409: the product is in an order; the backend message says what to do instead.
+      setMessage(e instanceof ApiError ? e.message : t('products.deleteError'))
+    }
+  }
 
   return (
     <div className={`space-y-10 ${ENTER}`}>
       <AdminNav title={t('products.title')} action={add} />
       <AdminStats />
+      <p role="status" aria-live="polite" className="empty:hidden text-sm font-medium">{message}</p>
       {error ? (
         <AdminError retry={refetch} />
       ) : !products ? (
@@ -72,6 +89,15 @@ export default function AdminProducts() {
                       <Link to={`/admin/products/${p.id}/edit`} aria-label={t('products.editLabel', { name: p.name })}>
                         {t('products.edit')}
                       </Link>
+                    </Button>
+                    <Button
+                      variant="ghost"
+                      className="h-11 rounded-full px-4 text-destructive transition-colors duration-200 hover:text-destructive"
+                      onClick={() => remove(p)}
+                      aria-label={t('products.deleteLabel', { name: p.name })}
+                    >
+                      <Trash2 aria-hidden="true" className="size-4" />
+                      {t('products.delete')}
                     </Button>
                   </TableCell>
                 </Row>
