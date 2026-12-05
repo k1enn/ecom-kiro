@@ -26,7 +26,7 @@ function PillGroup({ id, label, value, options, onChange }: {
 }) {
   return (
     <div role="group" aria-labelledby={id} className="flex flex-col gap-2 md:flex-row md:items-center md:gap-4">
-      <span id={id} className="w-24 shrink-0 text-xs font-semibold tracking-wider text-muted-foreground uppercase">{label}</span>
+      <span id={id} className="w-32 shrink-0 text-xs whitespace-nowrap font-semibold tracking-wider text-muted-foreground uppercase">{label}</span>
       <div className="flex flex-wrap gap-1 rounded-xl bg-muted p-1">
         {options.map(([v, text]) => {
           const active = value === v
