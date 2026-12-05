@@ -6,6 +6,20 @@
         "/Users/dorothytran/.omc/skills/wiki/SKILL.md"
       ],
       "timestamp": 1796441048092
+    },
+    "bc5078cb-3114-4ca3-8197-8b0a354e3fac": {
+      "injectedPaths": [
+        "/Users/dorothytran/.claude/skills/omc-learned/acta-event-flow/SKILL.md",
+        "/Users/dorothytran/.omc/skills/wiki/SKILL.md"
+      ],
+      "timestamp": 1796443448293
+    },
+    "7ce2b415-d9bd-4d7f-a8c0-d4572b15e511": {
+      "injectedPaths": [
+        "/Users/dorothytran/.claude/skills/omc-learned/acta-event-flow/SKILL.md",
+        "/Users/dorothytran/.omc/skills/wiki/SKILL.md"
+      ],
+      "timestamp": 1796443663326
     }
   }
 }

@@ -42,8 +42,8 @@
     "runtime": null
   },
   "build": {
-    "buildCommand": "cd /Users/dorothytran/Desktop/Workplace/Personal/hackathon/ecom-kiro && npm install --no-audit --no-fund 2>&1 | tail -4 && OUT=$KIROCREW_SCRATCH/webbuild && npm run build -w frontend -- --outDir $OUT --emptyOutDir 2>&1 | tail -4",
-    "testCommand": "uv run pytest -q -p no:warnings 2>&1 | tail -3; docker info --format '{{.ServerVersion}}' 2>&1 | head -2",
+    "buildCommand": "npm install --ignore-scripts --no-audit --no-fund > $KIROCREW_SCRATCH/npmi.log 2>&1; echo install=$?; npm test -w frontend --silent 2>&1 | tail -6; npx tsc -p frontend --noEmit 2>&1 | tail -3; echo tsc=$?",
+    "testCommand": "tail -3 $KIROCREW_SCRATCH/npmi.log; (npm test -w frontend > $KIROCREW_SCRATCH/vt.log 2>&1; echo vitest=$?); tail -6 $KIROCREW_SCRATCH/vt.log",
     "lintCommand": "ruff check",
     "devCommand": "npm run dev",
     "scripts": {
@@ -299,6 +299,18 @@
       "path": "docker-compose.yml",
       "accessCount": 1,
       "lastAccessed": 1796441675645,
+      "type": "file"
+    },
+    {
+      "path": "frontend/src/main.tsx",
+      "accessCount": 1,
+      "lastAccessed": 1796443851687,
+      "type": "file"
+    },
+    {
+      "path": "frontend/src/locales/en/admin.json",
+      "accessCount": 1,
+      "lastAccessed": 1796443852163,
       "type": "file"
     }
   ],

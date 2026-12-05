@@ -1,68 +1,68 @@
-import { useQuery } from '@tanstack/react-query'
-import { useTranslation } from 'react-i18next'
-import { getOrders, type Order } from '../api'
+import { useState } from 'react'
+import { useQuery, useQueryClient } from '@tanstack/react-query'
+import { Link } from 'react-router-dom'
+import { ApiError, getOrders, ORDER_STATUSES, setOrderStatus, type Order, type OrderStatus } from '../api'
+import AdminOverview from '../components/AdminOverview'
 import { formatMoney } from '../money'
-import { Badge } from '@/components/ui/badge'
-import { Table, TableBody, TableCell, TableHeader, TableRow } from '@/components/ui/table'
-import AdminNav, { AdminError, AdminLoading, CARD, Empty, ENTER, Head, Row } from './AdminNav'
-import AdminStats from './AdminStats'
-
-const STATUS_VARIANT = { New: 'default', Shipping: 'secondary', Completed: 'outline', Cancelled: 'destructive' } as const satisfies Record<Order['status'], string>
 
 export default function AdminOrders() {
-  const { t, i18n } = useTranslation('admin')
-  const { data, error, refetch } = useQuery({ queryKey: ['orders'], queryFn: getOrders })
-  // ISO timestamps sort as strings; newest first.
-  const orders = data && [...data].sort((a, b) => b.created_at.localeCompare(a.created_at))
-  const date = new Intl.DateTimeFormat(i18n.language, { dateStyle: 'medium', timeStyle: 'short' })
+  const { data: orders, error } = useQuery({ queryKey: ['orders'], queryFn: getOrders })
+  const queryClient = useQueryClient()
+  const [message, setMessage] = useState('')
+
+  async function changeStatus(o: Order, status: OrderStatus) {
+    // Cancelled is final and returns stock, so it gets a confirmation.
+    if (status === 'Cancelled' && !window.confirm(`Cancel order ${o.order_code}? Its items go back in stock and it can't be reopened.`)) return
+    try {
+      await setOrderStatus(o.order_code, status)
+      setMessage(`Order ${o.order_code} is now ${status}.`)
+      // Cancelling changes stock and revenue, so refresh everything that shows them.
+      await Promise.all(['orders', 'products', 'overview'].map((key) => queryClient.invalidateQueries({ queryKey: [key] })))
+    } catch (e) {
+      setMessage(e instanceof ApiError ? e.message : 'Could not change the status.')
+    }
+  }
+
+  if (error) return <main><p>Could not load orders.</p></main>
+  if (!orders) return <main><p>Loading…</p></main>
 
   return (
-    <div className={`space-y-10 ${ENTER}`}>
-      <AdminNav title={t('orders.title')} />
-      <AdminStats />
-      {error ? (
-        <AdminError retry={refetch} />
-      ) : !orders ? (
-        <AdminLoading />
-      ) : orders.length === 0 ? (
-        <Empty title={t('orders.empty')} hint={t('orders.emptyHint')} />
-      ) : (
-        <div className={`${CARD} p-2`}>
-          <Table className="text-base">
-            <TableHeader>
-              <TableRow className="border-border/50 hover:bg-transparent">
-                <Head>{t('orders.code')}</Head>
-                <Head>{t('orders.customer')}</Head>
-                <Head>{t('orders.items')}</Head>
-                <Head right>{t('orders.total')}</Head>
-                <Head>{t('orders.status')}</Head>
-                <Head>{t('orders.created')}</Head>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {orders.map((o, i) => (
-                <Row key={o.order_code} index={i}>
-                  <TableCell className="font-semibold tracking-wide font-mono tabular-nums">{o.order_code}</TableCell>
-                  <TableCell className="py-3">
-                    <div className="font-medium">{o.customer_name}</div>
-                    <div className="text-sm text-muted-foreground font-mono tabular-nums">{o.phone}</div>
-                  </TableCell>
-                  <TableCell className="py-3 whitespace-normal">
-                    <ul className="text-sm">
-                      {o.items.map((it) => (
-                        <li key={it.product_id}>{t('orders.item', { quantity: it.quantity, name: it.product_name })}</li>
-                      ))}
-                    </ul>
-                  </TableCell>
-                  <TableCell className="text-right font-semibold font-mono tabular-nums">{formatMoney(o.total)}</TableCell>
-                  <TableCell><Badge variant={STATUS_VARIANT[o.status]}>{t(`orders.statusName.${o.status}`)}</Badge></TableCell>
-                  <TableCell className="text-sm text-muted-foreground">{date.format(new Date(o.created_at))}</TableCell>
-                </Row>
+    <main>
+      <h1>Orders</h1>
+      <p><Link to="/admin/products">Products</Link></p>
+      <AdminOverview />
+      <p role="status">{message}</p>
+      <div className="panel">
+        {orders.length === 0 ? (
+          <p>No orders yet.</p>
+        ) : (
+          <table>
+            <thead>
+              <tr><th>Order code</th><th>Customer</th><th>Total</th><th>Status</th><th>Created</th></tr>
+            </thead>
+            <tbody>
+              {orders.map((o) => (
+                <tr key={o.order_code}>
+                  <td className="price">{o.order_code}</td>
+                  <td>{o.customer_name}</td>
+                  <td className="price">{formatMoney(o.total)}</td>
+                  <td>
+                    <select
+                      value={o.status}
+                      disabled={o.status === 'Cancelled'}
+                      aria-label={`Status of ${o.order_code}`}
+                      onChange={(e) => changeStatus(o, e.target.value as OrderStatus)}
+                    >
+                      {ORDER_STATUSES.map((s) => <option key={s} value={s}>{s}</option>)}
+                    </select>
+                  </td>
+                  <td>{new Date(o.created_at).toLocaleString('en-GB')}</td>
+                </tr>
               ))}
-            </TableBody>
-          </Table>
-        </div>
-      )}
-    </div>
+            </tbody>
+          </table>
+        )}
+      </div>
+    </main>
   )
 }

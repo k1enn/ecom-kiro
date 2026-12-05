@@ -17,6 +17,9 @@ export type Product = {
 
 export type ProductIn = Omit<Product, 'id'>
 
+export const ORDER_STATUSES = ['New', 'Shipping', 'Completed', 'Cancelled'] as const
+export type OrderStatus = (typeof ORDER_STATUSES)[number]
+
 export type Order = {
   order_code: string
   customer_name: string
@@ -27,7 +30,7 @@ export type Order = {
   subtotal: number
   shipping_fee: number
   total: number
-  status: 'New' | 'Shipping' | 'Completed' | 'Cancelled'
+  status: OrderStatus
   created_at: string
 }
 
@@ -70,3 +73,15 @@ export const getImages = () => request<string[]>('/api/images')
 export const createOrder = (order: OrderIn) => request<Order>('/api/orders', 'POST', order)
 export const getOrders = () => request<Order[]>('/api/orders')
 export const getOrder = (code: string) => request<Order>(`/api/orders/${encodeURIComponent(code)}`)
+export const deleteProduct = (id: string) => request<null>(`/api/products/${encodeURIComponent(id)}`, 'DELETE')
+export const setOrderStatus = (code: string, status: OrderStatus) =>
+  request<Order>(`/api/orders/${encodeURIComponent(code)}/status`, 'PATCH', { status })
+export const lookupOrders = (phone: string) =>
+  request<Order[]>(`/api/orders/lookup?phone=${encodeURIComponent(phone)}`)
+
+export type Overview = {
+  revenue: number
+  order_count: number
+  low_stock: { id: string; name: string; stock: number }[]
+}
+export const getOverview = () => request<Overview>('/api/overview')
